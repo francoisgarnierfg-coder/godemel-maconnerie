@@ -137,6 +137,22 @@
       },
       {
         "@type": "Question",
+        "name": "Quelle différence entre chaux hydraulique (NHL) et chaux aérienne ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La chaux hydraulique naturelle (NHL) fait sa prise au contact de l'eau : plus résistante, elle convient aux soubassements, mortiers de montage et enduits exposés. La chaux aérienne (CL) carbonate lentement au contact de l'air : plus souple, plus perméable et plus blanche, elle est idéale pour les finitions, badigeons et la réparation du pisé. Le choix dépend du support, de l'exposition et de la finition recherchée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-on isoler une maison ancienne sans créer de problèmes d'humidité ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, à condition d'utiliser des isolants perspirants compatibles avec des murs anciens : chanvre, terre-chanvre, fibre de bois, liège. Les isolants étanches et les pare-vapeur plastiques bloquent les transferts d'humidité et peuvent dégrader un mur en pierre ou en pisé de l'intérieur. Une isolation biosourcée bien conçue conserve l'équilibre hygrométrique du mur tout en améliorant le confort d'hiver comme d'été."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Le devis est-il gratuit et comment le demander ?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -173,7 +189,7 @@
 </nav>
 
 <div class="mobile-menu" id="mobile-menu">
-  <a href="tel:+33606643276" class="mobile-menu-call">📞 06 06 64 32 76 — Appeler maintenant</a>
+  <a href="tel:+33606643276" class="mobile-menu-call"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 06 64 32 76 — Appeler maintenant</a>
   <a href="#prestations">Prestations</a>
   <a href="#about">L'Entreprise</a>
   <a href="#materiaux">Matériaux</a>
@@ -279,16 +295,16 @@
 
         <!-- CIEL -->
         <rect width="1000" height="580" fill="url(#skyGrad)"/>
-        <circle cx="858" cy="112" r="150" fill="url(#sunGlow)"/>
+        <circle class="sun-halo" cx="858" cy="112" r="150" fill="url(#sunGlow)"/>
         <circle cx="858" cy="112" r="26"  fill="rgba(255,240,210,0.65)"/>
-        <g fill="rgba(255,255,255,0.13)">
+        <g class="cloud-drift-a" fill="rgba(255,255,255,0.13)">
           <ellipse cx="220" cy="92"  rx="95" ry="16"/>
           <ellipse cx="270" cy="78"  rx="60" ry="12"/>
           <ellipse cx="640" cy="138" rx="80" ry="13"/>
           <ellipse cx="690" cy="126" rx="48" ry="10"/>
         </g>
-        <ellipse cx="470" cy="64" rx="110" ry="14" fill="rgba(255,255,255,0.08)"/>
-        <g stroke="rgba(35,30,25,0.45)" stroke-width="2" fill="none" stroke-linecap="round">
+        <g class="cloud-drift-b"><ellipse cx="470" cy="64" rx="110" ry="14" fill="rgba(255,255,255,0.08)"/></g>
+        <g class="birds" stroke="rgba(35,30,25,0.45)" stroke-width="2" fill="none" stroke-linecap="round">
           <path d="M556,96 q7,-7 14,0 q7,-7 14,0"/>
           <path d="M610,76 q5,-5 10,0 q5,-5 10,0"/>
           <path d="M520,122 q4,-4 8,0 q4,-4 8,0"/>
@@ -414,7 +430,7 @@
           <rect x="526" y="370" width="10" height="138" fill="#aa9a7a"/>
           <!-- Intérieur : mur enduit à la chaux, baigné de lumière chaude -->
           <path d="M446,366 Q486,330 526,366 L526,508 L446,508 Z" fill="url(#intWall)"/>
-          <ellipse cx="490" cy="416" rx="32" ry="44" fill="rgba(255,216,150,0.28)"/>
+          <ellipse class="hearth-glow" cx="490" cy="416" rx="32" ry="44" fill="rgba(255,216,150,0.28)"/>
           <line x1="452" y1="402" x2="524" y2="402" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
           <line x1="452" y1="430" x2="524" y2="430" stroke="rgba(160,130,90,0.18)" stroke-width="2"/>
           <!-- Poutre intérieure en chêne -->
@@ -441,7 +457,8 @@
           <!-- Lanterne en fer à côté de la porte -->
           <line x1="556" y1="356" x2="556" y2="366" stroke="#241608" stroke-width="2"/>
           <rect x="549" y="366" width="14" height="18" fill="#1c1208" rx="2"/>
-          <rect x="552" y="369" width="8" height="12" fill="rgba(255,214,140,0.85)" rx="1"/>
+          <circle class="lantern-halo" cx="556" cy="375" r="15" fill="rgba(255,200,120,0.16)"/>
+          <rect class="lantern-light" x="552" y="369" width="8" height="12" fill="rgba(255,214,140,0.85)" rx="1"/>
         </g>
 
         <!-- ===== FENÊTRE DROITE (x≈586) ===== -->
@@ -534,6 +551,13 @@
             <ellipse cx="739" cy="348" rx="4.5" ry="3.5"/>
             <ellipse cx="742" cy="312" rx="4" ry="3"/>
           </g>
+        </g>
+
+        <!-- Fumée de cheminée -->
+        <g class="smoke" pointer-events="none">
+          <ellipse class="puff puff-1" cx="177" cy="126" rx="7"  ry="5" fill="rgba(238,236,228,0.5)"/>
+          <ellipse class="puff puff-2" cx="181" cy="126" rx="9"  ry="6" fill="rgba(232,230,222,0.45)"/>
+          <ellipse class="puff puff-3" cx="173" cy="126" rx="6"  ry="4" fill="rgba(242,240,234,0.5)"/>
         </g>
 
         <!-- ===== CHEMINÉES en pierre (avant le toit) ===== -->
@@ -648,9 +672,15 @@
   <div class="container">
     <div class="prestations-header reveal">
       <span class="section-label">Nos prestations</span>
-      <h2 class="section-title">Six savoir-faire,<br>un seul objectif : durer.</h2>
+      <h2 class="section-title">Des savoir-faire rares,<br>un seul objectif : durer.</h2>
       <p class="section-intro">Chaque intervention respecte le bâti d'origine et ses matériaux. Cliquez sur une prestation pour voir nos réalisations en photos.</p>
     </div>
+    <a href="#contact" class="prestation-card prestation-featured reveal">
+      <div class="prestation-featured-tag">Spécialité régionale</div>
+      <h3>Restauration &amp; réparation du pisé</h3>
+      <p>La région lyonnaise possède le premier patrimoine en terre crue de France : fermes, longères et murs de clos en pisé. Nous diagnostiquons les pathologies (érosion de pied de mur, fissures, désordres dus au ciment) et réparons dans les règles de l'art — terre, chaux aérienne, enduits compatibles. Jamais de ciment sur un mur en pisé.</p>
+      <span class="prestation-link">Parlez-nous de votre mur en pisé →</span>
+    </a>
     <div class="prestations-grid">
       <a href="#house-section" class="prestation-card reveal" data-open-zone="enduits-exterieurs">
         <h3>Enduits extérieurs à la chaux</h3>
@@ -704,16 +734,16 @@
         <p class="section-intro">Chez Godemel Maçonnerie, chaque chantier commence par une lecture attentive du bâtiment — ses particularités, ses défauts apparents, son histoire. C'est cette rigueur diagnostique, ancrée dans plus de deux décennies de pratique en région lyonnaise, qui garantit une restauration juste et durable.</p>
         <div class="about-values">
           <div class="about-value">
-            <div class="about-value-icon">🌿</div>
-            <div><h4>Matériaux naturels &amp; biosourcés</h4><p>Pisé, chaux, sable, chanvre, pierre, brique, terre crue, terre cuite, galets — exactement le matériau qu'exige le bâtiment.</p></div>
+            <div class="about-value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20s-4-5.5-4-10a9 9 0 0 1 18 0c0 4.5-4 10-4 10"/><path d="M12 22V8"/><path d="M12 13c-2.5 0-4.5-2-4.5-4.5C10 8.5 12 10.5 12 13z"/><path d="M12 11c2.5 0 4.5-2 4.5-4.5C14 6.5 12 8.5 12 11z"/></svg></div>
+            <div><h3>Matériaux naturels &amp; biosourcés</h3><p>Pisé, chaux, sable, chanvre, pierre, brique, terre crue, terre cuite, galets — exactement le matériau qu'exige le bâtiment.</p></div>
           </div>
           <div class="about-value">
-            <div class="about-value-icon">🔍</div>
-            <div><h4>Diagnostic &amp; rigueur</h4><p>Chaque bâtiment est unique. La technique découle du diagnostic de ses défauts apparents, jamais l'inverse.</p></div>
+            <div class="about-value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+            <div><h3>Diagnostic &amp; rigueur</h3><p>Chaque bâtiment est unique. La technique découle du diagnostic de ses défauts apparents, jamais l'inverse.</p></div>
           </div>
           <div class="about-value">
-            <div class="about-value-icon">🤝</div>
-            <div><h4>Conseil &amp; transparence</h4><p>De l'étude de faisabilité à la réception, un accompagnement honnête et rigoureux.</p></div>
+            <div class="about-value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h1"/><path d="M13 7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1"/><path d="m8 12 3-3m2 6 3-3"/></svg></div>
+            <div><h3>Conseil &amp; transparence</h3><p>De l'étude de faisabilité à la réception, un accompagnement honnête et rigoureux.</p></div>
           </div>
         </div>
       </div>
@@ -804,11 +834,52 @@
         </div>
       </details>
       <details class="faq-item reveal">
+        <summary class="faq-question">Quelle différence entre chaux hydraulique (NHL) et chaux aérienne ?</summary>
+        <div class="faq-answer">
+          <p>La <strong>chaux hydraulique naturelle (NHL)</strong> fait sa prise au contact de l'eau : plus résistante, elle convient aux soubassements, mortiers de montage et enduits exposés. La <strong>chaux aérienne (CL)</strong> carbonate lentement au contact de l'air : plus souple, plus perméable et plus blanche, elle est idéale pour les finitions, badigeons et la réparation du pisé. Le choix dépend du support, de l'exposition et de la finition — c'est précisément l'objet du diagnostic.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-question">Peut-on isoler une maison ancienne sans créer de problèmes d'humidité ?</summary>
+        <div class="faq-answer">
+          <p>Oui, à condition d'utiliser des <strong>isolants perspirants</strong> compatibles avec des murs anciens : chanvre, terre-chanvre, fibre de bois, liège. Les isolants étanches (polystyrène, polyuréthane) et les pare-vapeur plastiques bloquent les transferts d'humidité et peuvent condamner un mur en pierre ou en pisé à pourrir de l'intérieur. Une isolation biosourcée bien conçue conserve l'équilibre hygrométrique du mur tout en améliorant nettement le confort d'hiver comme d'été.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
         <summary class="faq-question">Le devis est-il gratuit et comment le demander ?</summary>
         <div class="faq-answer">
           <p>Oui, le devis est <strong>gratuit et sans engagement</strong>. Chaque chantier débute par une visite sur site : nous analysons le bâtiment, identifions ses pathologies et vous remettons un devis détaillé sous 48 à 72 h. Contactez-nous au <a href="tel:+33606643276">06 06 64 32 76</a>, par email à <a href="mailto:contact@godemel-maconnerie.fr">contact@godemel-maconnerie.fr</a> ou via le <a href="#contact">formulaire en ligne</a>.</p>
         </div>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE D'INTERVENTION -->
+<section id="zone-intervention">
+  <div class="container">
+    <div class="zone-header reveal">
+      <span class="section-label">Zone d'intervention</span>
+      <h2 class="section-title">Artisan maçon à Lyon<br>et dans toute sa région.</h2>
+      <p class="section-intro">Basés en région lyonnaise, nous intervenons sur le patrimoine bâti du Rhône, du Beaujolais, de l'Ain et du nord-Isère — là où pisé, pierres dorées et galets de Saône composent le bâti traditionnel.</p>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-col reveal">
+        <h3>Lyon &amp; Métropole</h3>
+        <p>Lyon (tous arrondissements), Villeurbanne, Caluire-et-Cuire, Tassin-la-Demi-Lune, Écully, Bron, Décines, Meyzieu, Oullins, Saint-Genis-Laval.</p>
+      </div>
+      <div class="zone-col reveal">
+        <h3>Ouest &amp; Sud lyonnais</h3>
+        <p>Brignais, Mornant, Givors, Vienne, Charbonnières-les-Bains, vallée du Garon et coteaux du Lyonnais — terres de pisé et de galets.</p>
+      </div>
+      <div class="zone-col reveal">
+        <h3>Beaujolais</h3>
+        <p>Villefranche-sur-Saône, Belleville-en-Beaujolais et le pays des Pierres Dorées, où le calcaire ocre demande des mortiers de chaux adaptés.</p>
+      </div>
+      <div class="zone-col reveal">
+        <h3>Ain &amp; Nord-Isère</h3>
+        <p>Trévoux, Ambérieu-en-Bugey, Bourg-en-Bresse, Dombes et Bugey — fermes bressanes et longères en pisé du Dauphiné.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -837,6 +908,10 @@
         <p>Réalisation dans les règles de l'art, chantier propre, et accompagnement jusqu'à la réception des travaux.</p>
       </li>
     </ol>
+    <div class="processus-cta reveal">
+      <a href="#contact" class="btn btn-primary">Demander une visite gratuite</a>
+      <span class="processus-cta-note">Réponse sous 48 h ouvrées — sans engagement</span>
+    </div>
   </div>
 </section>
 
@@ -849,10 +924,10 @@
         <h2 class="section-title">Parlons de<br>votre projet.</h2>
         <p class="section-intro">Devis gratuit, sans engagement. Nous répondons sous 48 h ouvrées.</p>
         <div class="contact-details">
-          <div class="contact-detail"><div class="contact-detail-icon">📞</div><div><strong>Téléphone</strong><a href="tel:+33606643276" style="color:inherit;">06 06 64 32 76</a></div></div>
-          <div class="contact-detail"><div class="contact-detail-icon">✉️</div><div><strong>E-mail</strong><span>contact@godemel-maconnerie.fr</span></div></div>
-          <div class="contact-detail"><div class="contact-detail-icon">📍</div><div><strong>Adresse</strong><span>Région Lyonnaise (69)</span></div></div>
-          <div class="contact-detail"><div class="contact-detail-icon">🕐</div><div><strong>Disponibilité</strong><span>Lun – Ven : 7 h 30 – 18 h</span></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><strong>Téléphone</strong><a href="tel:+33606643276" style="color:inherit;">06 06 64 32 76</a></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><strong>E-mail</strong><span>contact@godemel-maconnerie.fr</span></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Adresse</strong><span>Région Lyonnaise (69)</span></div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><strong>Disponibilité</strong><span>Lun – Ven : 7 h 30 – 18 h</span></div></div>
         </div>
         <div class="whatsapp-cta">
           <p>Préférez-vous un échange rapide ?</p>
@@ -878,6 +953,7 @@
             <label for="prestation">Type de prestation *</label>
             <select id="prestation" name="prestation" required>
               <option value="" disabled selected>Sélectionnez une prestation</option>
+              <option>Restauration pisé</option>
               <option>Enduits extérieurs</option>
               <option>Enduits intérieurs</option>
               <option>Isolation intérieure</option>
@@ -897,7 +973,7 @@
           <button type="submit" class="btn btn-primary form-submit">Envoyer ma demande</button>
         </form>
         <div id="form-success" class="form-success" style="display:none;">
-          <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+          <div class="form-success-icon"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></div>
           <h3>Message envoyé !</h3>
           <p>Merci pour votre demande. Nous vous recontacterons dans les 48 h ouvrées.</p>
         </div>
@@ -918,6 +994,7 @@
       <div>
         <div class="footer-col-title">Prestations</div>
         <ul class="footer-links">
+          <li><a href="#prestations">Restauration pisé</a></li>
           <li><a href="#prestations">Enduits extérieurs</a></li>
           <li><a href="#prestations">Enduits intérieurs</a></li>
           <li><a href="#prestations">Isolation intérieure</a></li>

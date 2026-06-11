@@ -1636,3 +1636,362 @@ textarea:focus-visible,
     max-width: 70%;
   }
 }
+
+/* ============================================================
+   V4 — FINITIONS (pisé, zone d'intervention, icônes SVG)
+   ============================================================ */
+
+/* Icônes SVG (remplacent les emojis) */
+.about-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-terra);
+}
+
+.about-value h3 {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-earth);
+  margin-bottom: 0.25rem;
+}
+
+.contact-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(196, 149, 106, 0.14);
+  color: var(--color-terra-light);
+  flex-shrink: 0;
+}
+
+.form-success-icon {
+  color: #4d7c43;
+  margin-bottom: 1rem;
+}
+
+/* --- Carte Pisé en vedette -------------------------------- */
+.prestation-featured {
+  display: block;
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 2.4rem 2.2rem;
+  background: linear-gradient(120deg, var(--color-earth) 0%, #4a3525 100%);
+  border: 1px solid rgba(217, 180, 143, 0.25);
+  overflow: hidden;
+}
+
+.prestation-featured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,
+      transparent 0 26px,
+      rgba(217, 180, 143, 0.07) 26px 30px);
+  pointer-events: none;
+}
+
+.prestation-featured:hover {
+  border-color: var(--color-terra);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(28, 18, 8, 0.35);
+}
+
+.prestation-featured-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-terra-light);
+  border: 1px solid rgba(217, 180, 143, 0.4);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.prestation-featured h3 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.prestation-featured p {
+  color: rgba(255, 248, 238, 0.78);
+  max-width: 760px;
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+
+.prestation-featured .prestation-link { color: var(--color-terra-light); }
+.prestation-featured:hover .prestation-link { color: #fff; }
+
+/* --- Zone d'intervention ----------------------------------- */
+#zone-intervention {
+  padding: 6rem 0;
+  background: var(--color-parchment);
+  scroll-margin-top: calc(var(--nav-height) + 0.5rem);
+}
+
+.zone-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+.zone-header .section-intro { margin: 0 auto; }
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.zone-col {
+  background: var(--color-warm-white);
+  border: 1px solid rgba(61, 43, 31, 0.1);
+  border-left: 3px solid var(--color-terra);
+  border-radius: 6px;
+  padding: 1.6rem 1.5rem;
+}
+
+.zone-col h3 {
+  font-size: 1.05rem;
+  color: var(--color-earth);
+  margin-bottom: 0.5rem;
+}
+
+.zone-col p {
+  font-size: 0.86rem;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+/* --- CTA du processus --------------------------------------- */
+.processus-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.processus-cta-note {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+}
+
+/* --- Responsive --------------------------------------------- */
+@media (max-width: 1024px) {
+  .zone-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .zone-grid { grid-template-columns: 1fr; }
+  .prestation-featured { padding: 1.8rem 1.5rem; }
+  .prestation-featured h3 { font-size: 1.25rem; }
+}
+
+/* ============================================================
+   V5 — SCÈNE VIVANTE & MICRO-INTERACTIONS
+   ============================================================ */
+
+/* --- Animations de la scène SVG ----------------------------- */
+.smoke .puff,
+.sun-halo,
+.birds,
+.cloud-drift-a,
+.cloud-drift-b,
+.lantern-light,
+.lantern-halo,
+.hearth-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Fumée qui s'élève de la cheminée */
+@keyframes smokeRise {
+  0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  12%  { opacity: 0.55; }
+  100% { transform: translate(10px, -62px) scale(1.9); opacity: 0; }
+}
+.puff-1 { animation: smokeRise 7s   linear infinite; }
+.puff-2 { animation: smokeRise 9s   linear infinite 2.4s; }
+.puff-3 { animation: smokeRise 11s  linear infinite 5s; }
+
+/* Nuages qui dérivent lentement */
+@keyframes cloudDriftA {
+  from { transform: translateX(0); }
+  to   { transform: translateX(34px); }
+}
+@keyframes cloudDriftB {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-26px); }
+}
+.cloud-drift-a { animation: cloudDriftA 75s ease-in-out infinite alternate; }
+.cloud-drift-b { animation: cloudDriftB 95s ease-in-out infinite alternate; }
+
+/* Halo solaire qui respire */
+@keyframes sunPulse {
+  from { transform: scale(1);    opacity: 0.9; }
+  to   { transform: scale(1.06); opacity: 1; }
+}
+.sun-halo { animation: sunPulse 9s ease-in-out infinite alternate; }
+
+/* Oiseaux : léger flottement */
+@keyframes birdBob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+.birds { animation: birdBob 5s ease-in-out infinite alternate; }
+
+/* Lanterne vacillante */
+@keyframes lanternFlicker {
+  0%, 100% { opacity: 0.85; }
+  8%   { opacity: 0.6; }
+  12%  { opacity: 0.9; }
+  34%  { opacity: 0.75; }
+  41%  { opacity: 0.95; }
+  68%  { opacity: 0.7; }
+  74%  { opacity: 0.88; }
+}
+.lantern-light { animation: lanternFlicker 4.5s linear infinite; }
+.lantern-halo  { animation: lanternFlicker 4.5s linear infinite reverse; }
+
+/* Lueur intérieure qui respire */
+@keyframes hearthBreathe {
+  from { opacity: 0.85; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.07); }
+}
+.hearth-glow { animation: hearthBreathe 6s ease-in-out infinite alternate; }
+
+/* Parallaxe : préparation GPU */
+.house-svg-container, .house-hero-text { will-change: transform; }
+
+/* --- Grain de matière (texture papier/chaux globale) -------- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Sélection & scrollbar ----------------------------------- */
+::selection {
+  background: var(--color-terra);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: var(--color-parchment); }
+::-webkit-scrollbar-thumb {
+  background: #a08868;
+  border-radius: 6px;
+  border: 2px solid var(--color-parchment);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-terra); }
+
+/* --- Micro-interactions -------------------------------------- */
+
+/* Reflet qui balaye le CTA principal au survol */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+.btn-primary:hover::after { left: 130%; }
+
+/* Flèche des cartes prestation qui glisse */
+.prestation-link {
+  display: inline-block;
+  transition: transform var(--transition), color var(--transition);
+}
+.prestation-card:hover .prestation-link { transform: translateX(6px); }
+
+/* Cartes matériaux : liseré qui s'allume */
+.materiau-card {
+  border-bottom: 2px solid transparent;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.materiau-card:hover {
+  transform: translateY(-3px);
+  border-bottom-color: var(--color-terra);
+}
+
+/* Tooltip maison : apparition plus organique */
+#house-tooltip {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transform: translateY(4px) scale(0.96);
+}
+#house-tooltip.visible { transform: translateY(0) scale(1); }
+
+/* Photos de galerie : zoom doux */
+.gallery-grid img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.gallery-grid img:hover {
+  transform: scale(1.035);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Champs de formulaire : focus chaleureux */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--color-terra);
+  box-shadow: 0 0 0 3px rgba(196, 149, 106, 0.22);
+  outline: none;
+}
+
+/* Bouton WhatsApp : onde discrète périodique */
+@keyframes whatsappPing {
+  0%, 78% { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  88%     { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 12px rgba(37, 211, 102, 0); }
+  100%    { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.whatsapp-float { animation: whatsappPing 7s ease-out infinite; }
+
+/* Back-to-top : petit saut */
+#back-to-top { transition: transform 0.25s ease, opacity 0.3s ease, background 0.25s ease; }
+#back-to-top:hover { transform: translateY(-4px); }
+
+/* Pas-à-pas processus : numéro qui s'anime au survol */
+.processus-num { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
+.processus-step:hover .processus-num {
+  transform: scale(1.12);
+  box-shadow: 0 6px 18px rgba(176, 112, 64, 0.4);
+}
+
+/* --- Respect de prefers-reduced-motion ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .puff-1, .puff-2, .puff-3,
+  .cloud-drift-a, .cloud-drift-b,
+  .sun-halo, .birds,
+  .lantern-light, .lantern-halo,
+  .hearth-glow,
+  .whatsapp-float {
+    animation: none !important;
+  }
+  .smoke { display: none; }
+  body::after { display: none; }
+}
+
+/* Mobile : pas de grain (perf) ni de will-change inutile */
+@media (max-width: 768px) {
+  body::after { display: none; }
+  .house-svg-container, .house-hero-text { will-change: auto; }
+}

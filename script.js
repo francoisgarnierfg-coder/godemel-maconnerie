@@ -271,14 +271,41 @@ if (burger && mobileMenu) {
   });
 }
 
-// Navbar scroll effect + back to top (throttlé via rAF)
+// Navbar scroll effect + back to top + parallaxe hero (throttlé via rAF)
+const heroScene = document.querySelector('#house-section .house-svg-container');
+const heroTextEl = document.querySelector('.house-hero-text');
+const heroHintEl = document.querySelector('.house-hint');
+const heroScrimEl = document.querySelector('.house-scrim');
+const parallaxMq = window.matchMedia('(min-width: 769px)');
+
 let scrollTicking = false;
 window.addEventListener('scroll', () => {
   if (scrollTicking) return;
   scrollTicking = true;
   requestAnimationFrame(() => {
-    navbar && navbar.classList.toggle('scrolled', window.scrollY > 50);
-    backToTop && backToTop.classList.toggle('visible', window.scrollY > 400);
+    const y = window.scrollY;
+    navbar && navbar.classList.toggle('scrolled', y > 50);
+    backToTop && backToTop.classList.toggle('visible', y > 400);
+
+    // Parallaxe douce du hero (desktop, hors reduced-motion)
+    if (heroScene && parallaxMq.matches && !prefersReducedMotion) {
+      if (y < window.innerHeight * 1.2) {
+        heroScene.style.transform = `translate3d(0, ${y * 0.10}px, 0)`;
+        if (heroTextEl) {
+          heroTextEl.style.transform = `translate3d(0, ${y * 0.24}px, 0)`;
+          heroTextEl.style.opacity = String(Math.max(0, 1 - y / 520));
+        }
+        if (heroHintEl) heroHintEl.style.opacity = String(Math.max(0, 1 - y / 200));
+        if (heroScrimEl) heroScrimEl.style.opacity = String(Math.max(0.4, 1 - y / 900));
+      }
+    } else if (heroScene && heroScene.style.transform) {
+      // Nettoyage si on repasse en mobile / reduced-motion
+      heroScene.style.transform = '';
+      if (heroTextEl) { heroTextEl.style.transform = ''; heroTextEl.style.opacity = ''; }
+      if (heroHintEl) heroHintEl.style.opacity = '';
+      if (heroScrimEl) heroScrimEl.style.opacity = '';
+    }
+
     scrollTicking = false;
   });
 }, { passive: true });
